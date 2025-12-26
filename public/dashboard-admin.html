@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card dashboard-card">
+            <div class="header-section">
+                <h1>Dashboard Admin</h1>
+                <button onclick="logout()" class="btn btn-danger">Logout</button>
+            </div>
+            
+            <div class="user-info">
+                <h2>Selamat Datang, <span id="username"></span></h2>
+                <p>Role: <span class="badge badge-admin" id="role"></span></p>
+                <p>User ID: <span id="userId"></span></p>
+            </div>
+            
+            <div class="dashboard-content">
+                <h3>Menu Admin:</h3>
+                <ul class="menu-list">
+                    <li>Kelola Semua User</li>
+                    <li>Lihat Database Lengkap</li>
+                    <li>Setting Sistem</li>
+                    <li>Manage Permissions</li>
+                    <li>View Logs</li>
+                    <li>Backup & Restore</li>
+                </ul>
+                
+                <div class="admin-panel">
+                    <h3>Daftar User Terdaftar:</h3>
+                    <button onclick="loadUsers()" class="btn btn-primary">Load Users</button>
+                    <div id="usersList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if user is logged in
+        const user = JSON.parse(localStorage.getItem('user'));
+        
+        if (!user) {
+            alert('Anda harus login terlebih dahulu!');
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('username').textContent = user.username;
+            document.getElementById('role').textContent = user.role;
+            document.getElementById('userId').textContent = user.id;
+        }
+        
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/users');
+                const data = await response.json();
+                
+                if (data.success) {
+                    const usersList = document.getElementById('usersList');
+                    usersList.innerHTML = '<table class="users-table">' +
+                        '<tr><th>ID</th><th>Username</th><th>Role</th></tr>';
+                    
+                    data.users.forEach(u => {
+                        usersList.innerHTML += `<tr>
+                            <td>${u.id}</td>
+                            <td>${u.username}</td>
+                            <td><span class="badge badge-${u.role === 'admin' ? 'admin' : 'student'}">${u.role}</span></td>
+                        </tr>`;
+                    });
+                    
+                    usersList.innerHTML += '</table>';
+                }
+            } catch (error) {
+                alert('Error loading users: ' + error.message);
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+

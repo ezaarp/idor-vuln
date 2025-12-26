@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card dashboard-card">
+            <div class="header-section">
+                <h1>Dashboard Mahasiswa</h1>
+                <button onclick="logout()" class="btn btn-danger">Logout</button>
+            </div>
+            
+            <div class="user-info">
+                <h2>Selamat Datang, <span id="username"></span></h2>
+                <p>Role: <span class="badge badge-student" id="role"></span></p>
+                <p>User ID: <span id="userId"></span></p>
+            </div>
+            
+            <div class="dashboard-content">
+                <h3>Menu:</h3>
+                <ul class="menu-list">
+                    <li>Lihat Jadwal Kuliah</li>
+                    <li>Lihat Nilai</li>
+                    <li>Download Materi</li>
+                    <li>Forum Diskusi</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Check if user is logged in
+        const user = JSON.parse(localStorage.getItem('user'));
+        
+        if (!user) {
+            alert('Anda harus login terlebih dahulu!');
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('username').textContent = user.username;
+            document.getElementById('role').textContent = user.role;
+            document.getElementById('userId').textContent = user.id;
+            
+            if (user.role === 'admin') {
+                window.location.href = 'dashboard-admin.html';
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('user');
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
+
